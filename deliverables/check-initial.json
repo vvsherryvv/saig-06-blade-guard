@@ -1,0 +1,120 @@
+{
+  "labels": [
+    "长刀类外观",
+    "雨伞",
+    "自拍杆",
+    "长面包",
+    "折扇",
+    "其他物品或背景"
+  ],
+  "results": [
+    {
+      "path": "check/01.png",
+      "expected": "长刀类外观",
+      "positive": true,
+      "alert": true,
+      "ms": 376.3,
+      "scores": [
+        72.07,
+        23.67,
+        1.71,
+        0.08,
+        2.24,
+        0.24
+      ],
+      "winner": 0,
+      "box": [
+        0.375504019021988,
+        0.5709631750920062,
+        0.1484244303703308,
+        0.2232209937065605
+      ],
+      "hands": 8,
+      "source": "手部局部",
+      "threshold": 50,
+      "views": 18,
+      "total_ms": 364.2
+    },
+    {
+      "path": "check/02.png",
+      "expected": "雨伞",
+      "positive": false,
+      "alert": false,
+      "ms": 320.9,
+      "scores": [
+        0.2,
+        87.96,
+        2.48,
+        0.11,
+        6.22,
+        3.03
+      ],
+      "winner": 1,
+      "box": [
+        0.13548260617256164,
+        0.48804454691871885,
+        0.15644548559188842,
+        0.23528415549646212
+      ],
+      "hands": 8,
+      "source": "手部局部",
+      "threshold": 50,
+      "views": 18,
+      "total_ms": 315.3
+    },
+    {
+      "path": "check/03.png",
+      "expected": "自拍杆",
+      "positive": false,
+      "alert": false,
+      "ms": 342.6,
+      "scores": [
+        0.09,
+        26.12,
+        72.66,
+        0.01,
+        0.81,
+        0.32
+      ],
+      "winner": 2,
+      "box": [
+        0.4,
+        0.2,
+        0.6,
+        0.6
+      ],
+      "hands": 12,
+      "source": "全图综合",
+      "threshold": 50,
+      "views": 22,
+      "total_ms": 338.4
+    },
+    {
+      "path": "check/04.png",
+      "expected": "长刀类外观",
+      "positive": true,
+      "alert": false,
+      "ms": 305.3,
+      "scores": [
+        1.57,
+        78.51,
+        8.11,
+        0.02,
+        4.49,
+        7.3
+      ],
+      "winner": 1,
+      "box": [
+        0.4,
+        0.2,
+        0.6,
+        0.6
+      ],
+      "hands": 8,
+      "source": "全图综合",
+      "threshold": 50,
+      "views": 18,
+      "total_ms": 296.4
+    }
+  ]
+}

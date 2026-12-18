@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>街区刀具类物品提醒看板 · #06</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">检</div>
+        <div>
+          <h1>街区刀具类物品提醒看板 <span>#06</span></h1>
+          <div class="brand-sub">
+            看人数是否突然增加 · 看同一位置是否持续围检
+          </div>
+        </div>
+      </div>
+      <div class="compliance-strip">
+        <span class="pill">🔒 本地离线（不传云端）</span>
+        <span class="pill">🚫 不识别人脸和身份</span>
+        <span class="pill warn">👮 仅作提醒 · 需人工确认</span>
+        <span class="pill info" id="device">连接中</span>
+      </div>
+      <div class="top-actions">
+        <input
+          id="files"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          multiple
+          hidden
+        />
+        <button class="btn primary big" id="upload">
+          📤 上传照片 / 批量换图
+        </button>
+      </div>
+    </header>
+    <section class="guide-strip">
+      <div class="guide-box">
+        <div class="guide-step">
+          <b class="step-num">1</b>
+          <div class="step-text">
+            <strong>选择街景或上传图片</strong
+            ><span>支持 JPG、PNG、WebP 静态图</span>
+          </div>
+        </div>
+        <div class="guide-step">
+          <b class="step-num">2</b>
+          <div class="step-text">
+            <strong>对照全景和局部放大图</strong
+            ><span>点击原图任意位置，移动放大框</span>
+          </div>
+        </div>
+        <div class="guide-step">
+          <b class="step-num">3</b>
+          <div class="step-text">
+            <strong>人工复核后保存记录</strong
+            ><span>只看物品外观，不判断是否属于管制刀具</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <main class="layout">
+      <div class="col-left">
+        <section
+          id="banner"
+          aria-live="polite"
+          class="alert-banner level-observing"
+        >
+          <div class="alert-left">
+            <i class="alert-dot"></i>
+            <div>
+              <div id="headline" class="alert-title">正在加载</div>
+              <div class="alert-hint" id="hint"></div>
+            </div>
+          </div>
+          <span class="advisory-tag" id="status">待复核</span>
+        </section>
+        <section class="card">
+          <div class="canvas-toolbar">
+            <b class="card-title"
+              >原始画面 <span class="pill info" id="origin"></span
+            ></b>
+            <div class="tool-group">
+              <button class="btn sm" id="prev">‹ 上一张</button
+              ><span id="page"></span
+              ><button class="btn sm" id="next">下一张 ›</button>
+            </div>
+          </div>
+          <div class="stage-wrap" id="stage">
+            <canvas id="scene"></canvas>
+            <div class="loading-overlay" id="busy">正在本机分析…</div>
+          </div>
+          <div class="line"><span id="scan"></span><span id="dims"></span></div>
+        </section>
+        <section class="card">
+          <div class="card-head">
+            <b class="card-title">现场换图演练</b
+            ><span class="muted">AI 生成 · 无真实监控素材</span>
+          </div>
+          <div id="samples"></div>
+        </section>
+      </div>
+      <div class="col-right">
+        <section class="card">
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">长刀类匹配置信度</div>
+              <div class="kpi-val" id="score">—</div>
+              <div class="kpi-sub" id="source"></div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">最相似的外观</div>
+              <div id="match" class="kpi-val">—</div>
+              <div class="kpi-sub" id="elapsed"></div>
+            </div>
+          </div>
+          <div class="line">
+            <label for="threshold">提示阈值 <b id="value">50%</b></label
+            ><input
+              type="range"
+              id="threshold"
+              min="50"
+              max="95"
+              value="50"
+            /><button class="btn sm" id="reset">默认</button>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-head">
+            <b class="card-title"
+              >局部放大图 <span id="scale" class="pill info"></span
+            ></b>
+            <div class="tool-group">
+              <button class="btn sm" id="minus">缩小</button
+              ><button class="btn sm" id="plus">放大</button
+              ><button class="btn sm" id="restore">回到推荐位置</button>
+            </div>
+          </div>
+          <div id="zoom"><canvas id="detail"></canvas></div>
+          <div class="line">
+            <span id="crop"></span><span>仅放大原图像素</span>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-head">
+            <b class="card-title">易混物品对照</b
+            ><span class="muted">六类相对匹配分 · 非风险概率</span>
+          </div>
+          <div id="bars"></div>
+        </section>
+        <section class="card">
+          <div class="card-head">
+            <b class="card-title">人工复核</b
+            ><button class="btn sm" id="save">保存复核卡 PNG</button>
+          </div>
+          <div class="review-btns">
+            <button class="btn amber">需进一步核查</button
+            ><button class="btn">信息不足</button
+            ><button class="btn">排除提示</button>
+          </div>
+          <div id="log" class="review-log"></div>
+          <div class="review-disclaimer">
+            结果仅作提示，不自动定性或处置。记录仅保留在当前页面。
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

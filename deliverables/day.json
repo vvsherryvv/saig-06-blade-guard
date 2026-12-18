@@ -1,0 +1,444 @@
+{
+  "labels": [
+    "长刀类外观",
+    "雨伞",
+    "自拍杆",
+    "长面包",
+    "折扇",
+    "其他物品或背景"
+  ],
+  "results": [
+    {
+      "path": "day/01.png",
+      "expected": "长刀类外观",
+      "positive": true,
+      "alert": true,
+      "ms": 277.9,
+      "scores": [
+        95.91,
+        0.53,
+        0.42,
+        0.1,
+        2.61,
+        0.43
+      ],
+      "winner": 0,
+      "box": [
+        0.0,
+        0.0,
+        0.6,
+        0.6
+      ],
+      "hands": 4,
+      "source": "全图综合",
+      "threshold": 50,
+      "views": 14,
+      "total_ms": 274.5
+    },
+    {
+      "path": "day/02.png",
+      "expected": "雨伞",
+      "positive": false,
+      "alert": false,
+      "ms": 224.4,
+      "scores": [
+        10.22,
+        45.17,
+        16.09,
+        1.22,
+        21.01,
+        6.28
+      ],
+      "winner": 1,
+      "box": [
+        0.4,
+        0.4,
+        0.6,
+        0.6
+      ],
+      "hands": 0,
+      "source": "全图综合",
+      "threshold": 50,
+      "views": 10,
+      "total_ms": 221.9
+    },
+    {
+      "path": "day/03.png",
+      "expected": "自拍杆",
+      "positive": false,
+      "alert": false,
+      "ms": 259.8,
+      "scores": [
+        0.2,
+        1.08,
+        98.33,
+        0.01,
+        0.18,
+        0.2
+      ],
+      "winner": 2,
+      "box": [
+        0.4,
+        0.2,
+        0.6,
+        0.6
+      ],
+      "hands": 2,
+      "source": "全图综合",
+      "threshold": 50,
+      "views": 12,
+      "total_ms": 256.9
+    },
+    {
+      "path": "day/04.png",
+      "expected": "长面包",
+      "positive": false,
+      "alert": false,
+      "ms": 247.5,
+      "scores": [
+        0.09,
+        0.01,
+        0.02,
+        99.8,
+        0.02,
+        0.06
+      ],
+      "winner": 3,
+      "box": [
+        0.2,
+        0.4,
+        0.6,
+        0.6
+      ],
+      "hands": 2,
+      "source": "全图综合",
+      "threshold": 50,
+      "views": 12,
+      "total_ms": 245.8
+    },
+    {
+      "path": "day/05.png",
+      "expected": "折扇",
+      "positive": false,
+      "alert": false,
+      "ms": 238.0,
+      "scores": [
+        0.01,
+        1.71,
+        0.01,
+        0.0,
+        98.27,
+        0.0
+      ],
+      "winner": 4,
+      "box": [
+        0.2,
+        0.4,
+        0.6,
+        0.6
+      ],
+      "hands": 0,
+      "source": "全图综合",
+      "threshold": 50,
+      "views": 10,
+      "total_ms": 236.3
+    },
+    {
+      "path": "day/06.png",
+      "expected": "长刀类外观",
+      "positive": true,
+      "alert": true,
+      "ms": 249.2,
+      "scores": [
+        97.51,
+        0.2,
+        0.04,
+        0.02,
+        2.18,
+        0.05
+      ],
+      "winner": 0,
+      "box": [
+        0.4,
+        0.2,
+        0.6,
+        0.6
+      ],
+      "hands": 0,
+      "source": "全图综合",
+      "threshold": 50,
+      "views": 10,
+      "total_ms": 247.7
+    },
+    {
+      "path": "day/07.png",
+      "expected": "雨伞",
+      "positive": false,
+      "alert": false,
+      "ms": 249.0,
+      "scores": [
+        24.16,
+        39.91,
+        13.15,
+        0.67,
+        18.28,
+        3.82
+      ],
+      "winner": 1,
+      "box": [
+        0.4,
+        0.4,
+        0.6,
+        0.6
+      ],
+      "hands": 2,
+      "source": "全图综合",
+      "threshold": 50,
+      "views": 12,
+      "total_ms": 247.3
+    },
+    {
+      "path": "day/08.png",
+      "expected": "长面包",
+      "positive": false,
+      "alert": false,
+      "ms": 235.1,
+      "scores": [
+        0.05,
+        0.01,
+        0.02,
+        99.87,
+        0.01,
+        0.04
+      ],
+      "winner": 3,
+      "box": [
+        0.4,
+        0.2,
+        0.6,
+        0.6
+      ],
+      "hands": 0,
+      "source": "全图综合",
+      "threshold": 50,
+      "views": 10,
+      "total_ms": 233.5
+    },
+    {
+      "path": "day/09.png",
+      "expected": "自拍杆",
+      "positive": false,
+      "alert": false,
+      "ms": 233.9,
+      "scores": [
+        0.16,
+        1.45,
+        98.06,
+        0.01,
+        0.16,
+        0.16
+      ],
+      "winner": 2,
+      "box": [
+        0.4,
+        0.2,
+        0.6,
+        0.6
+      ],
+      "hands": 0,
+      "source": "全图综合",
+      "threshold": 50,
+      "views": 10,
+      "total_ms": 232.1
+    },
+    {
+      "path": "day/10.png",
+      "expected": "折扇",
+      "positive": false,
+      "alert": false,
+      "ms": 242.7,
+      "scores": [
+        1.09,
+        0.35,
+        0.17,
+        0.04,
+        98.26,
+        0.08
+      ],
+      "winner": 4,
+      "box": [
+        0.4,
+        0.0,
+        0.6,
+        0.6
+      ],
+      "hands": 0,
+      "source": "全图综合",
+      "threshold": 50,
+      "views": 10,
+      "total_ms": 240.8
+    },
+    {
+      "path": "day/11.png",
+      "expected": "长刀类外观",
+      "positive": true,
+      "alert": true,
+      "ms": 235.8,
+      "scores": [
+        85.36,
+        2.76,
+        0.71,
+        0.16,
+        10.63,
+        0.38
+      ],
+      "winner": 0,
+      "box": [
+        0.0,
+        0.0,
+        0.6,
+        0.6
+      ],
+      "hands": 0,
+      "source": "全图综合",
+      "threshold": 50,
+      "views": 10,
+      "total_ms": 233.9
+    },
+    {
+      "path": "day/12.png",
+      "expected": "雨伞",
+      "positive": false,
+      "alert": false,
+      "ms": 248.3,
+      "scores": [
+        14.96,
+        44.65,
+        10.74,
+        1.28,
+        24.12,
+        4.25
+      ],
+      "winner": 1,
+      "box": [
+        0.0,
+        0.0,
+        0.6,
+        0.6
+      ],
+      "hands": 2,
+      "source": "全图综合",
+      "threshold": 50,
+      "views": 12,
+      "total_ms": 246.5
+    },
+    {
+      "path": "day/13.png",
+      "expected": "长面包",
+      "positive": false,
+      "alert": false,
+      "ms": 233.0,
+      "scores": [
+        0.17,
+        0.03,
+        0.03,
+        99.7,
+        0.02,
+        0.05
+      ],
+      "winner": 3,
+      "box": [
+        0.4,
+        0.4,
+        0.6,
+        0.6
+      ],
+      "hands": 0,
+      "source": "全图综合",
+      "threshold": 50,
+      "views": 10,
+      "total_ms": 231.2
+    },
+    {
+      "path": "day/14.png",
+      "expected": "自拍杆",
+      "positive": false,
+      "alert": false,
+      "ms": 233.4,
+      "scores": [
+        0.24,
+        0.57,
+        98.9,
+        0.02,
+        0.07,
+        0.21
+      ],
+      "winner": 2,
+      "box": [
+        0.2,
+        0.2,
+        0.6,
+        0.6
+      ],
+      "hands": 0,
+      "source": "全图综合",
+      "threshold": 50,
+      "views": 10,
+      "total_ms": 231.8
+    },
+    {
+      "path": "day/15.png",
+      "expected": "折扇",
+      "positive": false,
+      "alert": false,
+      "ms": 245.0,
+      "scores": [
+        0.01,
+        0.59,
+        0.01,
+        0.0,
+        99.4,
+        0.0
+      ],
+      "winner": 4,
+      "box": [
+        0.2,
+        0.2,
+        0.6,
+        0.6
+      ],
+      "hands": 0,
+      "source": "全图综合",
+      "threshold": 50,
+      "views": 10,
+      "total_ms": 243.3
+    },
+    {
+      "path": "day/16.png",
+      "expected": "长刀类外观",
+      "positive": true,
+      "alert": true,
+      "ms": 234.7,
+      "scores": [
+        99.48,
+        0.1,
+        0.04,
+        0.03,
+        0.24,
+        0.12
+      ],
+      "winner": 0,
+      "box": [
+        0.0,
+        0.4,
+        0.6,
+        0.6
+      ],
+      "hands": 0,
+      "source": "全图综合",
+      "threshold": 50,
+      "views": 10,
+      "total_ms": 233.2
+    }
+  ]
+}
