@@ -1,0 +1,19 @@
+# #06 持械类异常物品识别 · 端侧声明式配置
+module:
+  id: "06"
+  name: "blade-guard"
+  port: 8060
+  default_camera: "C06"
+model:
+  stage1: "hand_roi_locator"
+  stage2: "CLIP-ViT-B/16"
+  device: "auto"
+rules:
+  hand_crop_expand_ratio: 1.35
+  advisory_only: true
+compliance:
+  offline_only: true
+  face_recognition: false
+  plate_recognition: false
+  auto_enforcement: false
+  human_review_required: true

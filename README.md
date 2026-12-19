@@ -1,6 +1,6 @@
 # #06 管制刀具类物品识别与局部放大复核平台（端侧离线工程版）
 
-> 统一平台总控与多视角评测仓库：[saig-workbench](https://github.com/vvsherryvv/saig-workbench) ｜ 支持从 4 路公开监控视频抓拍送检，提供手部自动定位 + 原图像素无损局部放大复核。
+> 统一平台总控与多视角评测仓库：[saig-workbench](https://github.com/vvsherryvv/saig-workbench) ｜ 支持从 12 路全天候监控视频（含雨雪天气）抓拍送检，提供手部自动定位 + 原图像素无损局部放大复核。
 
 ## 工程研发路线：场景 → 选型 → 防误报评测 → 实测指标
 
@@ -11,6 +11,13 @@
    - **人机协同**：前端提供点击原图任意位置移动红框无损放大功能，让值班民警肉眼核清握柄与刃形。
 3. **实测指标**：
    - 44 张街景与戏台对照自测：广场全景正例 **3/3**、对照误报 **0/5**，平均耗时 **519 ms（≤1s 达标）**；戏台远景正例 **2/2**、对照误报 **0/2**，平均耗时 **425 ms**。
+
+
+### 4. 工程目录结构与自动化验证
+- **声明式配置**：[`configs/edge_config.yaml`](configs/edge_config.yaml)（集中管理模型、阈值与合规红线）
+- **架构与选型文档**：[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)（含 Mermaid 架构图、ADR 选型记录与端侧实测指标）
+- **自动化测试与 CI**：[`tests/`](tests/) + [`.github/workflows/ci.yml`](.github/workflows/ci.yml) + [`Makefile`](Makefile) + [`pyproject.toml`](pyproject.toml)，执行 `make check` 一键完成语法检查、合规红线校验与端侧接口测试
+- **全天候监控流**：已接入总控工作台 **12 路 3 秒循环监控流**（`C01–C09` 对应 `#01–#09` 阳性样例流 + `C10–C12` 雨雾/大雪恶劣天气流），支持内网 `rtsp://` 零代码替换
 
 ---
 
