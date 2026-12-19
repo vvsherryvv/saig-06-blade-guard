@@ -14,7 +14,7 @@
         <div>
           <h1>街区刀具类物品提醒看板 <span>#06</span></h1>
           <div class="brand-sub">
-            看人数是否突然增加 · 看同一位置是否持续围检
+            自动定位手部区域 · 局部高清放大辅助人工核对
           </div>
         </div>
       </div>
@@ -24,6 +24,7 @@
         <span class="pill warn">👮 仅作提醒 · 需人工确认</span>
         <span class="pill info" id="device">连接中</span>
       </div>
+      <div class="quick-hint"><b>3步上手</b><span>① 点下方样图或上传照片</span><span>② 点击左图任意处移动红框放大细看</span><span>③ 右侧核对易混物后人工确认</span></div>
       <div class="top-actions">
         <input
           id="files"
@@ -91,6 +92,7 @@
           </div>
           <div class="stage-wrap" id="stage">
             <canvas id="scene"></canvas>
+            <div class="canvas-badge-bl">👆 点击图上任意位置，即可移动红框放大看细节</div>
             <div class="loading-overlay" id="busy">正在本机分析…</div>
           </div>
           <div class="line"><span id="scan"></span><span id="dims"></span></div>
