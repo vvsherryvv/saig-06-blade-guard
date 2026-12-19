@@ -1,5 +1,7 @@
 from fastapi.testclient import TestClient
-from app.main import ROOT, app
+
+from backend.app.core.config import ROOT
+from backend.app.main import app
 
 
 def test_offline_analysis():

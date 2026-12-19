@@ -1,6 +1,44 @@
-# #06 管制刀具类物品识别与局部放大复核平台（端侧离线工程版）
+# 06 · 刀具类手持异常物品识别
 
-> 统一平台总控与多视角评测仓库：[saig-workbench](https://github.com/vvsherryvv/saig-workbench) ｜ 支持从 12 路全天候监控视频（含雨雪天气）抓拍送检，提供手部自动定位 + 原图像素无损局部放大复核。
+根据手部关键点定位局部候选区域，比较刀具、雨伞和其他易混物品的外观，供人工放大核对。
+
+[源码导读](#源码导读) · [系统架构](docs/ARCHITECTURE.md) · [接口与复测](docs/verification.md) · [样例数据](sample_data/) · [交付材料](deliverables/) · [模型清单](models/README.md)
+
+![刀具类手持异常物品识别演示](deliverables/screenshots/01_wide.png)
+
+## 源码导读
+
+| 环节 | 实现 |
+| --- | --- |
+| 手部定位 | [`backend/app/algorithms/hands.py`](backend/app/algorithms/hands.py) |
+| 类别和阈值 | [`backend/app/core/config.py`](backend/app/core/config.py) |
+| 候选推理 | [`backend/app/services/blade.py`](backend/app/services/blade.py) |
+| 图片校验 | [`backend/app/infrastructure/images.py`](backend/app/infrastructure/images.py) |
+| 前端交互 | [`frontend/src/views/alerts.js`](frontend/src/views/alerts.js) |
+| 回归测试 | [`tests/test_app.py`](tests/test_app.py) |
+
+[后端入口](backend/app/main.py) 负责组装 FastAPI 服务。浏览器从 [前端入口](frontend/src/main.js) 加载交互逻辑，沿用 `/static` 资源地址，无需额外启动前端服务器。
+
+手部遮挡及低分辨率会影响判断。分数不能证明物品性质或携带意图。
+
+## 本地运行
+
+建议使用 Python 3.12 和 Node.js 22。请在仓库根目录运行命令。模型权重未随 Git 源码分发，放在 `models/` 下。需同时提供 `ViT-B-16.pt` 和 `yolo11m-pose.torchscript`。`scripts/setup.sh` 只下载前者，姿态权重见离线包。
+
+```bash
+make install
+make dev
+```
+
+打开 [本地页面](http://127.0.0.1:8060/)。环境已就绪时可直接 `bash start.sh`。端口可通过 `PORT` 修改。
+
+## 验证
+
+- `make lint` 检查 Python 与 JavaScript 语法。
+- `make test` 执行测试。[GitHub Actions](.github/workflows/ci.yml) 只运行无需模型的检查。
+- `make benchmark` 复测本题。先启动服务。按 wide、check、day 和 dusk 样图集分别记录提示和误报。
+
+详见 [接口、评测条件与部署](docs/verification.md) 和 [开源许可](LICENSE)。
 
 ## 工程研发路线：场景 → 选型 → 防误报评测 → 实测指标
 
@@ -13,31 +51,7 @@
    - 44 张街景与戏台对照自测：广场全景正例 **3/3**、对照误报 **0/5**，平均耗时 **519 ms（≤1s 达标）**；戏台远景正例 **2/2**、对照误报 **0/2**，平均耗时 **425 ms**。
 
 
-### 4. 工程目录结构与自动化验证
-- **声明式配置**：[`configs/edge_config.yaml`](configs/edge_config.yaml)（集中管理模型、阈值与合规红线）
-- **架构与选型文档**：[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)（含 Mermaid 架构图、ADR 选型记录与端侧实测指标）
-- **自动化测试与 CI**：[`tests/`](tests/) + [`.github/workflows/ci.yml`](.github/workflows/ci.yml) + [`Makefile`](Makefile) + [`pyproject.toml`](pyproject.toml)，执行 `make check` 一键完成语法检查、合规红线校验与端侧接口测试
-- **全天候监控流**：已接入总控工作台 **12 路 3 秒循环监控流**（`C01–C09` 对应 `#01–#09` 阳性样例流 + `C10–C12` 雨雾/大雪恶劣天气流），支持内网 `rtsp://` 零代码替换
 
-```text
-blade-guard/
-├── .github/workflows/ci.yml   # GitHub Actions 语法与合规红线 CI
-├── app/                       # FastAPI 服务（main.py）、推理引擎（engine.py）与手部定位（hands.py）
-├── configs/edge_config.yaml   # 手部裁切倍率、提示阈值与合规配置
-├── docs/ARCHITECTURE.md       # 端侧架构图、两阶段手部放大 ADR 与实测指标
-├── models/
-│   ├── clip/                  # 本地离线 CLIP ViT-B/16 推理骨干源码
-│   └── README.md              # 离线权重清单（ViT-B-16 + YOLO11m-Pose）
-├── sample_data/               # 合规广角远景与日常手持物易混对照集
-├── scripts/                   # benchmark.py / install-offline.sh
-├── static/                    # 零外部 CDN 值班界面（含 ×6.0 局部放大镜）
-├── tests/                     # 接口合规、手部放大与 CI 配置测试
-├── Dockerfile                 # 端侧容器镜像定义
-├── Makefile                   # make run / lint / test / check
-└── pyproject.toml             # 项目元数据与 pytest 配置
-```
-
----
 
 江岸区公安分局 · T01 公共安全视觉 AI · 端侧离线工程模块
 
@@ -90,7 +104,7 @@ OpenAI 图像生成工具为本项目生成五张拼图，拆分为 44 张静态
 服务运行时另开终端，在项目目录执行以下命令。基准测试会更新四份同名 JSON。接口测试检查异常输入、匿名文件名、区域边界和正反例。
 
 ```bash
-.venv/bin/python scripts/benchmark.py
+.venv/bin/python evaluation/benchmark.py
 .venv/bin/python -m pytest -q
 ```
 

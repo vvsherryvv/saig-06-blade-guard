@@ -1,6 +1,6 @@
+from PIL import Image
 from torchvision.ops import nms
 from torchvision.transforms.functional import to_tensor
-from PIL import Image
 
 
 def regions(image, net, device):
