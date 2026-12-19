@@ -1,11 +1,12 @@
-from hands import regions
+from app.hands import regions
 from pathlib import Path
 import threading, math
-import torch, clip
+import torch
+from models import clip
 from PIL import Image
 from torch.nn.functional import normalize
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 LABELS = ["长刀类外观", "雨伞", "自拍杆", "长面包", "折扇", "其他物品或背景"]
 PROMPTS = [
     [

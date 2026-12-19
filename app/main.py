@@ -6,7 +6,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from PIL import Image, ImageOps, UnidentifiedImageError
-from engine import Engine, ROOT, LABELS
+from app.engine import Engine, ROOT, LABELS
 
 
 @asynccontextmanager

@@ -19,6 +19,24 @@
 - **自动化测试与 CI**：[`tests/`](tests/) + [`.github/workflows/ci.yml`](.github/workflows/ci.yml) + [`Makefile`](Makefile) + [`pyproject.toml`](pyproject.toml)，执行 `make check` 一键完成语法检查、合规红线校验与端侧接口测试
 - **全天候监控流**：已接入总控工作台 **12 路 3 秒循环监控流**（`C01–C09` 对应 `#01–#09` 阳性样例流 + `C10–C12` 雨雾/大雪恶劣天气流），支持内网 `rtsp://` 零代码替换
 
+```text
+blade-guard/
+├── .github/workflows/ci.yml   # GitHub Actions 语法与合规红线 CI
+├── app/                       # FastAPI 服务（main.py）、推理引擎（engine.py）与手部定位（hands.py）
+├── configs/edge_config.yaml   # 手部裁切倍率、提示阈值与合规配置
+├── docs/ARCHITECTURE.md       # 端侧架构图、两阶段手部放大 ADR 与实测指标
+├── models/
+│   ├── clip/                  # 本地离线 CLIP ViT-B/16 推理骨干源码
+│   └── README.md              # 离线权重清单（ViT-B-16 + YOLO11m-Pose）
+├── sample_data/               # 合规广角远景与日常手持物易混对照集
+├── scripts/                   # benchmark.py / install-offline.sh
+├── static/                    # 零外部 CDN 值班界面（含 ×6.0 局部放大镜）
+├── tests/                     # 接口合规、手部放大与 CI 配置测试
+├── Dockerfile                 # 端侧容器镜像定义
+├── Makefile                   # make run / lint / test / check
+└── pyproject.toml             # 项目元数据与 pytest 配置
+```
+
 ---
 
 江岸区公安分局 · T01 公共安全视觉 AI · 端侧离线工程模块
@@ -34,7 +52,7 @@ GitHub 的 Source code 压缩包不含权重和离线依赖。请下载 Release 
 使用完整离线压缩包。Apple Silicon Mac，建议 macOS 14+、16 GB 内存、4 GB 可用空间，预装原生 arm64 Python 3.12，终端能执行 python3.12。实测 M1 Max 32 GB。离线依赖只适用于该平台。解压后进入 blade-guard，执行
 
 ```bash
-bash install-offline.sh
+bash scripts/install-offline.sh
 bash start.sh
 ```
 
@@ -51,7 +69,7 @@ bash start.sh
 ## 原理与边界
 
 - 本机 CPU 运行 Ultralytics YOLO11m-Pose（AGPL-3.0），仅用人体框及手腕坐标。不识别人脸，不比对或输出身份。由 ultralytics 8.4.245 的 yolo11m-pose.pt 导出 TorchScript，输入 640，命令为 yolo export model=yolo11m-pose.pt format=torchscript imgsz=640 device=cpu。项目按 AGPL-3.0 提供，见 LICENSE。
-- OpenAI CLIP ViT-B/16（MIT，见 clip/LICENSE 与 clip/model-card.md）在 MPS 上对比长刀、伞、自拍杆、长面包、扇子和其他六组文字描述。仅用于竞赛研究，未经实际部署验证。
+- OpenAI CLIP ViT-B/16（MIT，见 models/clip/LICENSE 与 models/clip/model-card.md）在 MPS 上对比长刀、伞、自拍杆、长面包、扇子和其他六组文字描述。仅用于竞赛研究，未经实际部署验证。
 - 长边缩至最多 1440 像素。整图与重叠九宫格按 55% 与 45% 融合各类得分。另按人体高度的 69% 和 53% 截取两种手腕窗口，最多 32 个，跳过人体高不足 90 像素或超过画高 86% 的人。优先看高分手部区域，全图强匹配常见物且手部很小时提高局部采信要求。详见 engine.py 和 hands.py。
 - 置信度为所选视图或全图融合后的六类相对匹配分，非校准概率。50% 为默认提示线。每图推荐一处，框是复核用参考区域，不是精确轮廓。手部展示框适当外扩，移动和放大不会改变评分。远处物品、反光、多人遮挡或无人手持的小物品可能漏报。不得依据照片判断实际尺寸、材质或管制属性。不自动定性和处置。
 - 图片只走回环地址，后端不建图片库，不调用云端。不得使用真实监控图片。自摄需获被摄者同意。
